@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Termini di Servizio - GoalSlip</title>
+  <meta name="description" content="Termini di Servizio di GoalSlip: servizio informativo e statistico sul calcio riservato ai maggiorenni (18+). Nessuna attività di scommessa.">
+  <link rel="icon" type="image/png" href="goalslip_icon.png">
+  <style>
+    :root {
+      --bg-color: #0a0b0a;
+      --card-bg: rgba(22, 24, 23, 0.85);
+      --card-border: rgba(255, 255, 255, 0.09);
+      --primary: #b8ff14;
+      --primary-ink: #0d0f0d;
+      --primary-glow: rgba(184, 255, 20, 0.22);
+      --text-main: #f5f7f5;
+      --text-muted: #a6afa8;
+      --text-dim: #737d75;
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      background-image: radial-gradient(circle at 50% -10%, rgba(184, 255, 20, 0.08), transparent 45%);
+      color: var(--text-main);
+      line-height: 1.65;
+      padding: 32px 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+      padding: 16px 0;
+    }
+
+    .logo-container {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 10px 20px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      box-shadow: 0 8px 24px var(--primary-glow);
+    }
+
+    .logo-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-name {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: var(--text-main);
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .nav-links {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+      background: rgba(184, 255, 20, 0.12);
+      border-color: rgba(184, 255, 20, 0.35);
+    }
+
+    .nav-links a.active {
+      color: var(--primary-ink);
+      background: var(--primary);
+      border-color: var(--primary);
+      box-shadow: 0 4px 14px var(--primary-glow);
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: var(--primary-ink);
+      box-shadow: 0 4px 12px var(--primary-glow);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 30px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2:first-of-type {
+      margin-top: 0;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 18px;
+      background: var(--primary);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    p {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 16px;
+    }
+
+    p strong {
+      color: var(--text-main);
+    }
+
+    ul {
+      list-style: none;
+      margin-bottom: 16px;
+      padding-left: 4px;
+    }
+
+    li {
+      position: relative;
+      padding-left: 24px;
+      margin-bottom: 12px;
+      color: var(--text-muted);
+      font-size: 14.5px;
+    }
+
+    li strong {
+      color: var(--text-main);
+    }
+
+    li::before {
+      content: "•";
+      position: absolute;
+      left: 8px;
+      color: var(--primary);
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    a.inline-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    a.inline-link:hover {
+      text-decoration: underline;
+    }
+
+    .highlight-box {
+      background: rgba(184, 255, 20, 0.07);
+      border: 1px solid rgba(184, 255, 20, 0.28);
+      border-radius: 12px;
+      padding: 18px;
+      margin: 22px 0;
+    }
+
+    .highlight-box p {
+      margin-bottom: 0;
+      color: #e8f5d1;
+      font-size: 14px;
+    }
+
+    .warning-box {
+      background: rgba(255, 165, 45, 0.08);
+      border: 1px solid rgba(255, 165, 45, 0.32);
+      border-radius: 12px;
+      padding: 18px;
+      margin: 22px 0;
+    }
+
+    .warning-box p {
+      margin-bottom: 0;
+      color: #ffe3b8;
+      font-size: 14px;
+    }
+
+    .contact-badge {
+      display: inline-block;
+      padding: 7px 14px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14px;
+      margin-top: 6px;
+      text-decoration: none;
+    }
+
+    .contact-badge:hover {
+      border-color: rgba(184, 255, 20, 0.5);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 0 16px;
+      color: var(--text-dim);
+      font-size: 13px;
+    }
+
+    footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 22px 18px;
+      }
+      h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo-container">
+        <img src="goalslip_icon.png" alt="GoalSlip Icon" class="logo-badge">
+        <span class="brand-name">GoalSlip</span>
+      </div>
+      <h1 id="title">Termini di Servizio</h1>
+      <p class="subtitle" id="lastUpdated">Ultimo aggiornamento: 25 dicembre 2026</p>
+
+      <nav class="nav-links" aria-label="Documentazione legale">
+        <a href="privacy.html" data-nav="privacy">Informativa Privacy</a>
+        <a href="terms.html" class="active" data-nav="terms">Termini di Servizio</a>
+        <a href="support.html" data-nav="support">Supporto &amp; FAQ</a>
+      </nav>
+
+      <div class="lang-switcher" role="group" aria-label="Language switcher">
+        <button class="lang-btn" data-lang="it" onclick="setLang('it')">IT</button>
+        <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
+        <button class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
+        <button class="lang-btn" data-lang="de" onclick="setLang('de')">DE</button>
+        <button class="lang-btn" data-lang="pt" onclick="setLang('pt')">PT</button>
+      </div>
+    </header>
+
+    <main class="card" id="content"></main>
+
+    <footer>
+      <p>© 2026 GoalSlip • Rantime • <span id="footerSupportLabel">Supporto</span>: <a href="mailto:rantime.dev+goalslip@gmail.com">rantime.dev+goalslip@gmail.com</a></p>
+      <p style="margin-top: 8px;">
+        <a href="privacy.html" data-nav="privacy">Informativa Privacy</a> •
+        <a href="terms.html" data-nav="terms">Termini di Servizio</a> •
+        <a href="support.html" data-nav="support">Supporto &amp; FAQ</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    const translations = {
+      it: {
+        pageTitle: "Termini di Servizio - GoalSlip",
+        title: "Termini di Servizio",
+        lastUpdated: "Ultimo aggiornamento: 25 dicembre 2026",
+        nav: { privacy: "Informativa Privacy", terms: "Termini di Servizio", support: "Supporto & FAQ" },
+        supportLabel: "Supporto",
+        content: `
+          <h2>1. Natura del servizio</h2>
+          <p><strong>GoalSlip</strong> è un'applicazione di <strong>natura esclusivamente informativa, statistica ed editoriale</strong> gestita da <strong>Rantime</strong>. L'app propone analisi probabilistiche e spunti statistici sui 5 principali campionati europei di calcio: Serie A, Premier League, La Liga, Bundesliga e Ligue 1.</p>
+
+          <div class="highlight-box">
+            <p><strong>Nessuna attività di scommessa:</strong> GoalSlip <strong>non è un bookmaker</strong>, non accetta né intermedia scommesse, non gestisce denaro reale né valute virtuali e non contiene link o affiliazioni verso operatori di gioco.</p>
+          </div>
+
+          <h2>2. Requisito d'età (18+) e Gioco responsabile</h2>
+          <p>L'utilizzo dell'app è riservato esclusivamente a utenti maggiorenni (<strong>18+</strong>). Ti invitiamo a mantenere sempre un approccio consapevole e responsabile verso qualsiasi contenuto legato alle quote sportive.</p>
+          <div class="warning-box">
+            <p><strong>Hai bisogno di supporto?</strong> In Italia puoi contattare gratuitamente il <strong>Telefono Verde Nazionale per le problematiche legate al Gioco d'Azzardo (ISS)</strong> al numero <a class="inline-link" href="tel://800558822">800 558822</a> o visitare <a class="inline-link" href="https://www.iss.it" target="_blank" rel="noopener noreferrer">iss.it</a>. Negli altri Paesi rivolgiti ai servizi nazionali competenti di supporto.</p>
+          </div>
+
+          <h2>3. Nessuna garanzia di risultato e limitazione di responsabilità</h2>
+          <p>I dati statistici, le probabilità stimate e le analisi presenti in GoalSlip hanno finalità puramente informative e possono cambiare prima dell'inizio delle partite. <strong>Non viene fornita alcuna garanzia di vincita, accuratezza assoluta o profitto.</strong> Ogni decisione presa dall'utente al di fuori dell'applicazione ricade sotto la sua esclusiva responsabilità.</p>
+
+          <h2>4. Fonti dati e attribuzioni</h2>
+          <ul>
+            <li><strong>football-data.org:</strong> dati su calendari, risultati e informazioni ufficiali sulle competizioni.</li>
+            <li><strong>football-data.co.uk:</strong> archivi storici statistici e serie storiche di quote di mercato.</li>
+            <li><strong>Quote indicative:</strong> valori di riferimento puramente illustrativi e non vincolanti, soggetti a variazione nel tempo.</li>
+          </ul>
+
+          <h2>5. Proprietà intellettuale</h2>
+          <p>L'app, il design, i testi, la struttura delle analisi e i modelli editoriali sono di proprietà di <strong>Rantime</strong> (fatti salvi i diritti sulle fonti dati di terze parti). Non è consentito estrarre o ridistribuire in modo sistematico i contenuti dell'app per finalità commerciali senza autorizzazione.</p>
+
+          <h2>6. Fornitura "così com'è" e aggiornamenti</h2>
+          <p>GoalSlip viene fornita "così com'è" (<em>as is</em>) e secondo disponibilità. Rantime può modificare, sospendere o aggiornare funzionalità e i presenti Termini in qualsiasi momento pubblicando la versione aggiornata su questa pagina.</p>
+
+          <h2>7. Contatti</h2>
+          <p>Per chiarimenti sui presenti Termini di Servizio puoi scrivere a:<br>
+          <a class="contact-badge" href="mailto:rantime.dev+goalslip@gmail.com?subject=GoalSlip%20Terms">rantime.dev+goalslip@gmail.com</a></p>
+        `
+      },
+      en: {
+        pageTitle: "Terms of Service - GoalSlip",
+        title: "Terms of Service",
+        lastUpdated: "Last updated: December 25, 2026",
+        nav: { privacy: "Privacy Policy", terms: "Terms of Service", support: "Support & FAQ" },
+        supportLabel: "Support",
+        content: `
+          <h2>1. Nature of the Service</h2>
+          <p><strong>GoalSlip</strong> is a <strong>strictly informational, statistical, and editorial</strong> application operated by <strong>Rantime</strong>. It provides probabilistic football insights covering Europe's top 5 leagues: Serie A, Premier League, La Liga, Bundesliga, and Ligue 1.</p>
+
+          <div class="highlight-box">
+            <p><strong>No betting activity:</strong> GoalSlip is <strong>not a bookmaker</strong>, does not accept or broker wagers, handles neither real money nor virtual currency, and contains no links or affiliations with gambling operators.</p>
+          </div>
+
+          <h2>2. Age Requirement (18+) &amp; Responsible Gaming</h2>
+          <p>The app is intended strictly for adults (<strong>18+</strong>). Please always maintain a mindful and responsible approach to any sports-odds-related content.</p>
+          <div class="warning-box">
+            <p><strong>Need help?</strong> In Italy, contact the free <strong>ISS National Helpline</strong> at <a class="inline-link" href="tel://800558822">800 558822</a> or visit <a class="inline-link" href="https://www.iss.it" target="_blank" rel="noopener noreferrer">iss.it</a>. Outside Italy, please refer to your national responsible gaming support services.</p>
+          </div>
+
+          <h2>3. No Guarantee of Results &amp; Liability</h2>
+          <p>All statistics, estimated probabilities, and analyses are provided for informational purposes only and may change before kickoff. <strong>No guarantee of winnings, absolute accuracy, or financial return is given.</strong> Any decision taken outside the app is solely the user's responsibility.</p>
+
+          <h2>4. Data Sources &amp; Attributions</h2>
+          <ul>
+            <li><strong>football-data.org:</strong> schedules, match results, and competition data.</li>
+            <li><strong>football-data.co.uk:</strong> historical statistics and odds archives.</li>
+            <li><strong>Indicative odds:</strong> illustrative reference figures only, subject to change over time.</li>
+          </ul>
+
+          <h2>5. Intellectual Property</h2>
+          <p>The app, interface, editorial copy, and analytical presentation belong to <strong>Rantime</strong> (excluding third-party data source rights). Systematic extraction or commercial redistribution without permission is prohibited.</p>
+
+          <h2>6. "As Is" Provision &amp; Updates</h2>
+          <p>GoalSlip is provided "as is" and as available. Rantime may update, modify, or discontinue features and these Terms at any time by posting the revised version on this page.</p>
+
+          <h2>7. Contact</h2>
+          <p>For questions about these Terms of Service:<br>
+          <a class="contact-badge" href="mailto:rantime.dev+goalslip@gmail.com?subject=GoalSlip%20Terms">rantime.dev+goalslip@gmail.com</a></p>
+        `
+      },
+      es: {
+        pageTitle: "Términos del Servicio - GoalSlip",
+        title: "Términos del Servicio",
+        lastUpdated: "Última actualización: 25 de diciembre de 2026",
+        nav: { privacy: "Política de Privacidad", terms: "Términos del Servicio", support: "Soporte y FAQ" },
+        supportLabel: "Soporte",
+        content: `
+          <h2>1. Naturaleza del servicio</h2>
+          <p><strong>GoalSlip</strong> es una aplicación de carácter <strong>exclusivamente informativo, estadístico y editorial</strong> gestionada por <strong>Rantime</strong>. Ofrece análisis probabilísticos de las 5 grandes ligas europeas: Serie A, Premier League, La Liga, Bundesliga y Ligue 1.</p>
+
+          <div class="highlight-box">
+            <p><strong>Sin actividad de apuestas:</strong> GoalSlip <strong>no es una casa de apuestas</strong>, no acepta ni intermedia apuestas, no gestiona dinero real ni monedas virtuales y no incluye enlaces ni afiliaciones con operadores de juego.</p>
+          </div>
+
+          <h2>2. Mayoría de edad (18+) y Enfoque responsable</h2>
+          <p>El uso de la app está reservado exclusivamente a mayores de <strong>18 años</strong>. Mantén siempre una actitud consciente y responsable frente a cualquier contenido vinculado a cuotas deportivas.</p>
+          <div class="warning-box">
+            <p><strong>¿Necesitas ayuda?</strong> En Italia está disponible la línea gratuita del <strong>ISS</strong> en el <a class="inline-link" href="tel://800558822">800 558822</a> (<a class="inline-link" href="https://www.iss.it" target="_blank" rel="noopener noreferrer">iss.it</a>). En otros países, consulta los servicios nacionales de apoyo al juego responsable.</p>
+          </div>
+
+          <h2>3. Sin garantía de resultados</h2>
+          <p>Las estadísticas, probabilidades estimadas y análisis tienen fines exclusivamente informativos y pueden variar antes del inicio de los partidos. <strong>No se ofrece ninguna garantía de acierto, ganancia o exactitud absoluta.</strong></p>
+
+          <h2>4. Fuentes de datos y atribuciones</h2>
+          <ul>
+            <li><strong>football-data.org:</strong> calendarios, resultados y datos de competiciones.</li>
+            <li><strong>football-data.co.uk:</strong> archivos históricos de estadísticas y cuotas.</li>
+            <li><strong>Cuotas indicativas:</strong> valores de referencia ilustrativos sujetos a variación.</li>
+          </ul>
+
+          <h2>5. Propiedad intelectual y actualizaciones</h2>
+          <p>El diseño, textos y análisis son propiedad de <strong>Rantime</strong>. La aplicación se ofrece "tal cual" (<em>as is</em>) y estos Términos pueden actualizarse publicando la nueva versión en esta página.</p>
+
+          <h2>6. Contacto</h2>
+          <p>Para cualquier consulta sobre estos Términos:<br>
+          <a class="contact-badge" href="mailto:rantime.dev+goalslip@gmail.com?subject=GoalSlip%20Terms">rantime.dev+goalslip@gmail.com</a></p>
+        `
+      },
+      fr: {
+        pageTitle: "Conditions d'utilisation - GoalSlip",
+        title: "Conditions d'utilisation",
+        lastUpdated: "Dernière mise à jour : 25 décembre 2026",
+        nav: { privacy: "Confidentialité", terms: "Conditions d'utilisation", support: "Support & FAQ" },
+        supportLabel: "Support",
+        content: `
+          <h2>1. Nature du service</h2>
+          <p><strong>GoalSlip</strong> est une application à vocation <strong>exclusivement informative, statistique et éditoriale</strong> éditée par <strong>Rantime</strong>, couvrant les 5 grands championnats européens : Serie A, Premier League, La Liga, Bundesliga et Ligue 1.</p>
+
+          <div class="highlight-box">
+            <p><strong>Aucune activité de pari :</strong> GoalSlip <strong>n'est pas un bookmaker</strong>, n'accepte ni n'intermédie aucun pari, ne gère ni argent réel ni monnaie virtuelle et ne contient aucun lien ni affiliation vers des opérateurs de jeu.</p>
+          </div>
+
+          <h2>2. Âge requis (18+) et Jeu responsable</h2>
+          <p>L'utilisation est strictement réservée aux adultes (<strong>18+</strong>). Adoptez toujours une approche responsable vis-à-vis des contenus liés aux cotes sportives.</p>
+          <div class="warning-box">
+            <p><strong>Besoin d'aide ?</strong> En Italie : ligne gratuite <strong>ISS</strong> <a class="inline-link" href="tel://800558822">800 558822</a> (<a class="inline-link" href="https://www.iss.it" target="_blank" rel="noopener noreferrer">iss.it</a>). Dans les autres pays, contactez les services nationaux d'aide compétents.</p>
+          </div>
+
+          <h2>3. Absence de garantie</h2>
+          <p>Les statistiques, probabilités estimées et analyses sont purement informatives et susceptibles d'évoluer avant le coup d'envoi. <strong>Aucune garantie de résultat, d'exactitude absolue ou de gain n'est fournie.</strong></p>
+
+          <h2>4. Sources de données et attributions</h2>
+          <ul>
+            <li><strong>football-data.org :</strong> calendriers, résultats et informations de compétitions.</li>
+            <li><strong>football-data.co.uk :</strong> archives historiques de statistiques et de cotes.</li>
+            <li><strong>Cotes indicatives :</strong> valeurs de référence illustratives, non contractuelles.</li>
+          </ul>
+
+          <h2>5. Propriété intellectuelle et mises à jour</h2>
+          <p>L'application et ses contenus éditoriaux appartiennent à <strong>Rantime</strong>. GoalSlip est fournie « en l'état » (<em>as is</em>) et ces Conditions peuvent être mises à jour sur cette page à tout moment.</p>
+
+          <h2>6. Contact</h2>
+          <p>Pour toute question concernant ces Conditions :<br>
+          <a class="contact-badge" href="mailto:rantime.dev+goalslip@gmail.com?subject=GoalSlip%20Terms">rantime.dev+goalslip@gmail.com</a></p>
+        `
+      },
+      de: {
+        pageTitle: "Nutzungsbedingungen - GoalSlip",
+        title: "Nutzungsbedingungen",
+        lastUpdated: "Zuletzt aktualisiert: 25. Dezember 2026",
+        nav: { privacy: "Datenschutz", terms: "Nutzungsbedingungen", support: "Support & FAQ" },
+        supportLabel: "Support",
+        content: `
+          <h2>1. Art des Dienstes</h2>
+          <p><strong>GoalSlip</strong> ist eine <strong>ausschließlich informative, statistische und redaktionelle</strong> Anwendung von <strong>Rantime</strong> mit probabilistischen Analysen zu Europas Top-5-Ligen: Serie A, Premier League, La Liga, Bundesliga und Ligue 1.</p>
+
+          <div class="highlight-box">
+            <p><strong>Kein Wettangebot:</strong> GoalSlip ist <strong>kein Buchmacher</strong>, nimmt keine Wetten an, vermittelt keine Wetten, verwaltet weder echtes Geld noch virtuelle Währungen und enthält keine Links oder Partnerschaften zu Glücksspielanbietern.</p>
+          </div>
+
+          <h2>2. Altersbeschränkung (18+) &amp; Verantwortungsvoller Umgang</h2>
+          <p>Die App richtet sich ausschließlich an Volljährige (<strong>18+</strong>). Bitte gehe stets bewusst und verantwortungsvoll mit quotenbezogenen Inhalten um.</p>
+          <div class="warning-box">
+            <p><strong>Brauchst du Hilfe?</strong> In Italien hilft die kostenlose Hotline des <strong>ISS</strong> unter <a class="inline-link" href="tel://800558822">800 558822</a> (<a class="inline-link" href="https://www.iss.it" target="_blank" rel="noopener noreferrer">iss.it</a>). In anderen Ländern wende dich bitte an nationale Beratungsstellen für Spielerschutz.</p>
+          </div>
+
+          <h2>3. Keine Ergebnisgarantie</h2>
+          <p>Alle Statistiken, Wahrscheinlichkeiten und Analysen dienen ausschließlich Informationszwecken und können sich vor Anpfiff ändern. <strong>Es wird keine Garantie für Gewinne, absolute Genauigkeit oder Ergebnisse übernommen.</strong></p>
+
+          <h2>4. Datenquellen &amp; Quellenangaben</h2>
+          <ul>
+            <li><strong>football-data.org:</strong> Spielpläne, Ergebnisse und Wettbewerbsdaten.</li>
+            <li><strong>football-data.co.uk:</strong> historische Statistiken und Quotenarchive.</li>
+            <li><strong>Richtquoten:</strong> unverbindliche Referenzwerte, die Schwankungen unterliegen.</li>
+          </ul>
+
+          <h2>5. Urheberrecht &amp; Änderungen</h2>
+          <p>Design, Texte und Analysen sind Eigentum von <strong>Rantime</strong>. Die App wird „wie besehen“ (<em>as is</em>) bereitgestellt; diese Bedingungen können jederzeit durch Veröffentlichung auf dieser Seite aktualisiert werden.</p>
+
+          <h2>6. Kontakt</h2>
+          <p>Bei Fragen zu diesen Nutzungsbedingungen:<br>
+          <a class="contact-badge" href="mailto:rantime.dev+goalslip@gmail.com?subject=GoalSlip%20Terms">rantime.dev+goalslip@gmail.com</a></p>
+        `
+      },
+      pt: {
+        pageTitle: "Termos de Serviço - GoalSlip",
+        title: "Termos de Serviço",
+        lastUpdated: "Última atualização: 25 de dezembro de 2026",
+        nav: { privacy: "Privacidade", terms: "Termos de Serviço", support: "Suporte e FAQ" },
+        supportLabel: "Suporte",
+        content: `
+          <h2>1. Natureza do serviço</h2>
+          <p><strong>GoalSlip</strong> é uma aplicação de caráter <strong>exclusivamente informativo, estatístico e editorial</strong> gerida por <strong>Rantime</strong>, com análises probabilísticas sobre as 5 principais ligas europeias: Serie A, Premier League, La Liga, Bundesliga e Ligue 1.</p>
+
+          <div class="highlight-box">
+            <p><strong>Sem atividade de apostas:</strong> o GoalSlip <strong>não é uma casa de apostas</strong>, não aceita nem intermedia apostas, não gere dinheiro real nem moeda virtual e não contém links ou afiliações com operadores de jogo.</p>
+          </div>
+
+          <h2>2. Restrição de idade (18+) e Jogo responsável</h2>
+          <p>A utilização destina-se exclusivamente a maiores de <strong>18 anos</strong>. Mantenha sempre uma abordagem consciente e responsável face a qualquer conteúdo relacionado com odds desportivas.</p>
+          <div class="warning-box">
+            <p><strong>Precisa de apoio?</strong> Em Itália: linha gratuita <strong>ISS</strong> <a class="inline-link" href="tel://800558822">800 558822</a> (<a class="inline-link" href="https://www.iss.it" target="_blank" rel="noopener noreferrer">iss.it</a>). Noutros países, recorra aos serviços nacionais de apoio ao jogo responsável.</p>
+          </div>
+
+          <h2>3. Sem garantia de resultados</h2>
+          <p>Todas as estatísticas, probabilidades estimadas e análises têm fins meramente informativos e podem alterar-se antes do início dos jogos. <strong>Não é dada qualquer garantia de ganhos, exatidão absoluta ou retorno financeiro.</strong></p>
+
+          <h2>4. Fontes de dados e atribuições</h2>
+          <ul>
+            <li><strong>football-data.org:</strong> calendários, resultados e dados das competições.</li>
+            <li><strong>football-data.co.uk:</strong> arquivos históricos de estatísticas e odds.</li>
+            <li><strong>Odds indicativas:</strong> valores de referência ilustrativos, sujeitos a alteração.</li>
+          </ul>
+
+          <h2>5. Propriedade intelectual e atualizações</h2>
+          <p>O design, os textos e as análises pertencem a <strong>Rantime</strong>. A aplicação é disponibilizada «tal como está» (<em>as is</em>) e estes Termos podem ser atualizados nesta página.</p>
+
+          <h2>6. Contacto</h2>
+          <p>Para dúvidas sobre estes Termos de Serviço:<br>
+          <a class="contact-badge" href="mailto:rantime.dev+goalslip@gmail.com?subject=GoalSlip%20Terms">rantime.dev+goalslip@gmail.com</a></p>
+        `
+      }
+    };
+
+    function updateInternalLinks(lang, navLabels) {
+      document.querySelectorAll('a[data-nav]').forEach(a => {
+        const key = a.getAttribute('data-nav');
+        a.setAttribute('href', key + '.html?lang=' + lang);
+        if (navLabels && navLabels[key]) {
+          a.textContent = navLabels[key];
+        }
+      });
+    }
+
+    function setLang(lang) {
+      if (!translations[lang]) lang = 'it';
+      const data = translations[lang];
+      document.title = data.pageTitle;
+      document.getElementById('title').innerText = data.title;
+      document.getElementById('lastUpdated').innerText = data.lastUpdated;
+      document.getElementById('content').innerHTML = data.content;
+      document.getElementById('footerSupportLabel').innerText = data.supportLabel;
+      document.documentElement.lang = lang;
+
+      updateInternalLinks(lang, data.nav);
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+
+      try {
+        const url = new URL(window.location);
+        url.searchParams.set('lang', lang);
+        window.history.replaceState({}, '', url);
+      } catch (e) {}
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const requestedLang = params.get('lang');
+    const browserLang = (navigator.language || navigator.userLanguage || '').substring(0, 2).toLowerCase();
+
+    if (requestedLang && translations[requestedLang]) {
+      setLang(requestedLang);
+    } else if (browserLang && translations[browserLang]) {
+      setLang(browserLang);
+    } else {
+      setLang('it');
+    }
+  </script>
+</body>
+</html>

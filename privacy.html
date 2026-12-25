@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Informativa sulla Privacy - GoalSlip</title>
+  <meta name="description" content="Informativa sulla Privacy di GoalSlip: zero login, zero tracking, dati salvati in locale o nel tuo iCloud privato Apple.">
+  <link rel="icon" type="image/png" href="goalslip_icon.png">
+  <style>
+    :root {
+      --bg-color: #0a0b0a;
+      --card-bg: rgba(22, 24, 23, 0.85);
+      --card-border: rgba(255, 255, 255, 0.09);
+      --primary: #b8ff14;
+      --primary-ink: #0d0f0d;
+      --primary-glow: rgba(184, 255, 20, 0.22);
+      --text-main: #f5f7f5;
+      --text-muted: #a6afa8;
+      --text-dim: #737d75;
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      background-image: radial-gradient(circle at 50% -10%, rgba(184, 255, 20, 0.08), transparent 45%);
+      color: var(--text-main);
+      line-height: 1.65;
+      padding: 32px 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+      padding: 16px 0;
+    }
+
+    .logo-container {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 10px 20px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      box-shadow: 0 8px 24px var(--primary-glow);
+    }
+
+    .logo-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-name {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: var(--text-main);
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .nav-links {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+      background: rgba(184, 255, 20, 0.12);
+      border-color: rgba(184, 255, 20, 0.35);
+    }
+
+    .nav-links a.active {
+      color: var(--primary-ink);
+      background: var(--primary);
+      border-color: var(--primary);
+      box-shadow: 0 4px 14px var(--primary-glow);
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: var(--primary-ink);
+      box-shadow: 0 4px 12px var(--primary-glow);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 30px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2:first-of-type {
+      margin-top: 0;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 18px;
+      background: var(--primary);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    p {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 16px;
+    }
+
+    p strong {
+      color: var(--text-main);
+    }
+
+    ul {
+      list-style: none;
+      margin-bottom: 16px;
+      padding-left: 4px;
+    }
+
+    li {
+      position: relative;
+      padding-left: 24px;
+      margin-bottom: 12px;
+      color: var(--text-muted);
+      font-size: 14.5px;
+    }
+
+    li strong {
+      color: var(--text-main);
+    }
+
+    li::before {
+      content: "•";
+      position: absolute;
+      left: 8px;
+      color: var(--primary);
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    a.inline-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    a.inline-link:hover {
+      text-decoration: underline;
+    }
+
+    .highlight-box {
+      background: rgba(184, 255, 20, 0.07);
+      border: 1px solid rgba(184, 255, 20, 0.28);
+      border-radius: 12px;
+      padding: 18px;
+      margin: 22px 0;
+    }
+
+    .highlight-box p {
+      margin-bottom: 0;
+      color: #e8f5d1;
+      font-size: 14px;
+    }
+
+    .contact-badge {
+      display: inline-block;
+      padding: 7px 14px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14px;
+      margin-top: 6px;
+      text-decoration: none;
+    }
+
+    .contact-badge:hover {
+      border-color: rgba(184, 255, 20, 0.5);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 0 16px;
+      color: var(--text-dim);
+      font-size: 13px;
+    }
+
+    footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 22px 18px;
+      }
+      h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo-container">
+        <img src="goalslip_icon.png" alt="GoalSlip Icon" class="logo-badge">
+        <span class="brand-name">GoalSlip</span>
+      </div>
+      <h1 id="title">Informativa sulla Privacy</h1>
+      <p class="subtitle" id="lastUpdated">Ultimo aggiornamento: 25 dicembre 2026</p>
+
+      <nav class="nav-links" aria-label="Documentazione legale">
+        <a href="privacy.html" class="active" data-nav="privacy">Informativa Privacy</a>
+        <a href="terms.html" data-nav="terms">Termini di Servizio</a>
+        <a href="support.html" data-nav="support">Supporto &amp; FAQ</a>
+      </nav>
+
+      <div class="lang-switcher" role="group" aria-label="Language switcher">
+        <button class="lang-btn" data-lang="it" onclick="setLang('it')">IT</button>
+        <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
+        <button class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
+        <button class="lang-btn" data-lang="de" onclick="setLang('de')">DE</button>
+        <button class="lang-btn" data-lang="pt" onclick="setLang('pt')">PT</button>
+      </div>
+    </header>
+
+    <main class="card" id="content"></main>
+
+    <footer>
+      <p id="footerCopy">© 2026 GoalSlip • Rantime • <span id="footerSupportLabel">Supporto</span>: <a href="mailto:rantime.dev+goalslip@gmail.com">rantime.dev+goalslip@gmail.com</a></p>
+      <p style="margin-top: 8px;">
+        <a href="privacy.html" data-nav="privacy">Informativa Privacy</a> •
+        <a href="terms.html" data-nav="terms">Termini di Servizio</a> •
+        <a href="support.html" data-nav="support">Supporto &amp; FAQ</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    const translations = {
+      it: {
+        pageTitle: "Informativa sulla Privacy - GoalSlip",
+        title: "Informativa sulla Privacy",
+        lastUpdated: "Ultimo aggiornamento: 25 dicembre 2026",
+        nav: { privacy: "Informativa Privacy", terms: "Termini di Servizio", support: "Supporto & FAQ" },
+        supportLabel: "Supporto",
+        content: `
+          <h2>1. Titolare del trattamento</h2>
+          <p><strong>GoalSlip</strong> è un'app informativa di analisi statistica calcistica sviluppata e gestita da <strong>Rantime</strong>.</p>
+          <p>Per qualsiasi domanda sulla privacy o sull'applicazione puoi scriverci a:<br>
+          <a class="contact-badge" href="mailto:rantime.dev+goalslip@gmail.com?subject=GoalSlip%20Privacy">rantime.dev+goalslip@gmail.com</a></p>
+
+          <div class="highlight-box">
+            <p><strong>Zero account e zero tracciamento:</strong> GoalSlip funziona senza registrazione o login, non raccoglie dati personali per conto dello sviluppatore (<code>NSPrivacyTracking = false</code>) e non integra SDK pubblicitari o di analytics di terze parti.</p>
+          </div>
+
+          <h2>2. Dati raccolti dallo sviluppatore</h2>
+          <p>Lo sviluppatore <strong>non raccoglie, non archivia su server propri, non vende né condivide</strong> dati personali, identificativi pubblicitari (IDFA), posizione geografica o cronologia d'uso dell'utente.</p>
+
+          <h2>3. Dati salvati sul dispositivo e su iCloud privato</h2>
+          <ul>
+            <li><strong>Preferenze locali (<code>UserDefaults</code>):</strong> l'app memorizza esclusivamente sul dispositivo le impostazioni scelte (conferma 18+, campionati preferiti, profilo predefinito, orario promemoria e opzioni di calcolo).</li>
+            <li><strong>Storico schedine salvate (SwiftData + CloudKit privato):</strong> le schedine salvate dall'utente restano sul dispositivo e, se la sincronizzazione iCloud è attiva, vengono salvate nel <strong>CloudKit Private Database</strong> personale associato all'Apple ID dell'utente (<code>iCloud.com.rantime.goalslip</code>).</li>
+            <li><strong>Accesso esclusivo dell'utente:</strong> lo sviluppatore non ha accesso ai dati privati memorizzati nel tuo account iCloud. Puoi disattivare la sincronizzazione in qualsiasi momento da <em>Impostazioni → Backup iCloud</em>.</li>
+          </ul>
+
+          <h2>4. Dati pubblici in sola lettura</h2>
+          <p>Per mostrare calendari, analisi statistiche, quote indicative e aggiornamenti sulle assenze, l'app scarica unicamente dati pubblici sportivi in sola lettura dal <strong>CloudKit Public Database</strong> di Apple (<code>FeedSnapshot</code>). Queste richieste non inviano dati personali dell'utente allo sviluppatore.</p>
+
+          <h2>5. Notifiche</h2>
+          <p>GoalSlip utilizza esclusivamente <strong>notifiche locali</strong> programmate direttamente sul dispositivo (promemoria giornaliero e avvisi pre-calcio d'inizio sulle schedine salvate). Nessun token di notifica push viene raccolto o trasmesso a server esterni dello sviluppatore.</p>
+
+          <h2>6. Conservazione ed eliminazione dei dati</h2>
+          <ul>
+            <li>Puoi eliminare singole schedine salvate in qualsiasi momento direttamente dall'app.</li>
+            <li>Puoi gestire o cancellare i dati salvati su iCloud dalle impostazioni di sistema iOS (<em>Impostazioni → [Il tuo nome] → iCloud</em>).</li>
+            <li>La disinstallazione dell'app rimuove le preferenze locali e la cache scaricata sul dispositivo.</li>
+          </ul>
+
+          <h2>7. Diritti dell'utente (GDPR)</h2>
+          <p>Poiché lo sviluppatore non detiene un archivio centrale di dati personali degli utenti, non esistono profili da rettificare o cancellare sui nostri server. Per qualsiasi richiesta relativa al Regolamento (UE) 2016/679 (GDPR) — incluso il trattamento di eventuali email inviate spontaneamente all'indirizzo di supporto — puoi contattare <a class="inline-link" href="mailto:rantime.dev+goalslip@gmail.com">rantime.dev+goalslip@gmail.com</a>.</p>
+          <p>Hai inoltre il diritto di proporre reclamo all'autorità garante competente per la protezione dei dati personali.</p>
+
+          <h2>8. Tutela dei minori</h2>
+          <p>GoalSlip contiene analisi statistiche relative a quote sportive ed è destinata esclusivamente a un pubblico maggiorenne (<strong>18+</strong>). L'app non raccoglie consapevolmente dati di minori.</p>
+        `
+      },
+      en: {
+        pageTitle: "Privacy Policy - GoalSlip",
+        title: "Privacy Policy",
+        lastUpdated: "Last updated: December 25, 2026",
+        nav: { privacy: "Privacy Policy", terms: "Terms of Service", support: "Support & FAQ" },
+        supportLabel: "Support",
+        content: `
+          <h2>1. Data Controller</h2>
+          <p><strong>GoalSlip</strong> is an informational football analytics app developed and maintained by <strong>Rantime</strong>.</p>
+          <p>For any privacy questions, you can reach us at:<br>
+          <a class="contact-badge" href="mailto:rantime.dev+goalslip@gmail.com?subject=GoalSlip%20Privacy">rantime.dev+goalslip@gmail.com</a></p>
+
+          <div class="highlight-box">
+            <p><strong>Zero accounts &amp; zero tracking:</strong> GoalSlip works without sign-up or login, collects no personal data on developer servers (<code>NSPrivacyTracking = false</code>), and includes no advertising or third-party analytics SDKs.</p>
+          </div>
+
+          <h2>2. Data Collected by the Developer</h2>
+          <p>The developer <strong>does not collect, store on proprietary servers, sell, or share</strong> personal data, advertising identifiers (IDFA), location data, or usage tracking profiles.</p>
+
+          <h2>3. Data Stored On-Device &amp; in Private iCloud</h2>
+          <ul>
+            <li><strong>Local preferences (<code>UserDefaults</code>):</strong> settings such as 18+ confirmation, preferred leagues, default profile, reminder time, and calculation options are stored locally on your device only.</li>
+            <li><strong>Saved slips history (SwiftData + private CloudKit):</strong> your saved slips remain on your device and, when iCloud Sync is enabled, are synced to your personal Apple <strong>CloudKit Private Database</strong> (<code>iCloud.com.rantime.goalslip</code>).</li>
+            <li><strong>Private access only:</strong> the developer cannot access data stored in your private iCloud account. You can turn off sync anytime under <em>Settings → iCloud Backup</em>.</li>
+          </ul>
+
+          <h2>4. Read-Only Public Sports Feed</h2>
+          <p>To display schedules, statistical insights, indicative odds, and absence updates, the app fetches read-only public sports data from Apple's <strong>CloudKit Public Database</strong> (<code>FeedSnapshot</code>). These requests do not send personal user data to the developer.</p>
+
+          <h2>5. Notifications</h2>
+          <p>GoalSlip uses only <strong>local notifications</strong> scheduled directly on your device (daily reminders and pre-kickoff alerts for saved slips). No push notification tokens are collected or sent to external developer servers.</p>
+
+          <h2>6. Retention &amp; Deletion</h2>
+          <ul>
+            <li>You can delete saved slips anytime directly inside the app.</li>
+            <li>You can manage or delete iCloud app data from iOS system settings (<em>Settings → [Your Name] → iCloud</em>).</li>
+            <li>Uninstalling the app removes local preferences and cached feed files from the device.</li>
+          </ul>
+
+          <h2>7. Your Rights (GDPR)</h2>
+          <p>Because the developer holds no central database of user profiles, there is no server-side account data stored by us. For any inquiry under the GDPR (including emails you voluntarily send to our support address), contact <a class="inline-link" href="mailto:rantime.dev+goalslip@gmail.com">rantime.dev+goalslip@gmail.com</a>.</p>
+          <p>You also have the right to lodge a complaint with your competent data protection authority.</p>
+
+          <h2>8. Age Requirement</h2>
+          <p>GoalSlip provides statistical analyses related to sports odds and is intended strictly for adults (<strong>18+</strong>). The app does not knowingly collect data from minors.</p>
+        `
+      },
+      es: {
+        pageTitle: "Política de Privacidad - GoalSlip",
+        title: "Política de Privacidad",
+        lastUpdated: "Última actualización: 25 de diciembre de 2026",
+        nav: { privacy: "Política de Privacidad", terms: "Términos del Servicio", support: "Soporte y FAQ" },
+        supportLabel: "Soporte",
+        content: `
+          <h2>1. Responsable del tratamiento</h2>
+          <p><strong>GoalSlip</strong> es una aplicación informativa de análisis estadístico de fútbol desarrollada y gestionada por <strong>Rantime</strong>.</p>
+          <p>Para cualquier consulta sobre privacidad puedes escribirnos a:<br>
+          <a class="contact-badge" href="mailto:rantime.dev+goalslip@gmail.com?subject=GoalSlip%20Privacy">rantime.dev+goalslip@gmail.com</a></p>
+
+          <div class="highlight-box">
+            <p><strong>Sin cuentas y sin seguimiento:</strong> GoalSlip funciona sin registro ni inicio de sesión, no recopila datos personales por parte del desarrollador (<code>NSPrivacyTracking = false</code>) y no integra SDK de publicidad ni analítica de terceros.</p>
+          </div>
+
+          <h2>2. Datos recopilados por el desarrollador</h2>
+          <p>El desarrollador <strong>no recopila, no almacena en servidores propios, no vende ni comparte</strong> datos personales, identificadores publicitarios (IDFA), ubicación ni perfiles de uso.</p>
+
+          <h2>3. Datos guardados en el dispositivo y en iCloud privado</h2>
+          <ul>
+            <li><strong>Preferencias locales (<code>UserDefaults</code>):</strong> ajustes como la confirmación 18+, ligas favoritas, perfil predeterminado, recordatorios y opciones de cálculo se guardan únicamente en el dispositivo.</li>
+            <li><strong>Historial de boletos guardados (SwiftData + CloudKit privado):</strong> se mantiene en tu dispositivo y, si la sincronización con iCloud está activa, se guarda en tu <strong>CloudKit Private Database</strong> personal de Apple (<code>iCloud.com.rantime.goalslip</code>).</li>
+            <li><strong>Acceso exclusivo del usuario:</strong> el desarrollador no tiene acceso a los datos privados almacenados en tu cuenta de iCloud. Puedes desactivar la sincronización en cualquier momento desde <em>Ajustes → Copia de iCloud</em>.</li>
+          </ul>
+
+          <h2>4. Datos públicos de solo lectura</h2>
+          <p>Para mostrar calendarios, análisis estadísticos, cuotas indicativas y bajas, la app descarga exclusivamente datos públicos deportivos de solo lectura desde el <strong>CloudKit Public Database</strong> de Apple (<code>FeedSnapshot</code>), sin enviar datos personales al desarrollador.</p>
+
+          <h2>5. Notificaciones</h2>
+          <p>GoalSlip utiliza únicamente <strong>notificaciones locales</strong> programadas en el propio dispositivo. No se recopilan ni envían tokens push a servidores externos.</p>
+
+          <h2>6. Conservación y eliminación</h2>
+          <ul>
+            <li>Puedes eliminar boletos guardados en cualquier momento dentro de la app.</li>
+            <li>Puedes gestionar o borrar los datos de iCloud desde los ajustes de iOS (<em>Ajustes → [Tu nombre] → iCloud</em>).</li>
+            <li>Al desinstalar la app se eliminan las preferencias locales y la caché descargada.</li>
+          </ul>
+
+          <h2>7. Derechos RGPD</h2>
+          <p>Dado que el desarrollador no mantiene bases de datos centrales con datos personales de los usuarios, puedes escribirnos para cualquier consulta RGPD (incluidos los correos enviados voluntariamente a soporte) a <a class="inline-link" href="mailto:rantime.dev+goalslip@gmail.com">rantime.dev+goalslip@gmail.com</a>.</p>
+
+          <h2>8. Mayores de 18 años</h2>
+          <p>GoalSlip incluye análisis estadísticos relacionados con cuotas deportivas y está dirigida exclusivamente a mayores de <strong>18 años</strong>.</p>
+        `
+      },
+      fr: {
+        pageTitle: "Politique de Confidentialité - GoalSlip",
+        title: "Politique de Confidentialité",
+        lastUpdated: "Dernière mise à jour : 25 décembre 2026",
+        nav: { privacy: "Confidentialité", terms: "Conditions d'utilisation", support: "Support & FAQ" },
+        supportLabel: "Support",
+        content: `
+          <h2>1. Responsable du traitement</h2>
+          <p><strong>GoalSlip</strong> est une application informative d'analyse statistique du football développée et gérée par <strong>Rantime</strong>.</p>
+          <p>Pour toute question relative à la confidentialité, contactez-nous à :<br>
+          <a class="contact-badge" href="mailto:rantime.dev+goalslip@gmail.com?subject=GoalSlip%20Privacy">rantime.dev+goalslip@gmail.com</a></p>
+
+          <div class="highlight-box">
+            <p><strong>Sans compte et sans suivi :</strong> GoalSlip fonctionne sans inscription ni connexion, ne collecte aucune donnée personnelle côté développeur (<code>NSPrivacyTracking = false</code>) et n'intègre aucun SDK publicitaire ou d'analyse tiers.</p>
+          </div>
+
+          <h2>2. Données collectées par le développeur</h2>
+          <p>Le développeur <strong>ne collecte, ne stocke sur ses propres serveurs, ne vend ni ne partage</strong> aucune donnée personnelle, aucun identifiant publicitaire (IDFA), aucune localisation ni aucun profil d'utilisation.</p>
+
+          <h2>3. Données enregistrées sur l'appareil et iCloud privé</h2>
+          <ul>
+            <li><strong>Préférences locales (<code>UserDefaults</code>) :</strong> confirmation 18+, championnats favoris, profil par défaut, rappels et options de calcul sont stockés uniquement sur l'appareil.</li>
+            <li><strong>Historique enregistré (SwiftData + CloudKit privé) :</strong> vos sélections enregistrées restent sur l'appareil et, si la synchronisation iCloud est activée, sont sauvegardées dans votre <strong>CloudKit Private Database</strong> personnel Apple (<code>iCloud.com.rantime.goalslip</code>).</li>
+            <li><strong>Confidentialité totale :</strong> le développeur n'a aucun accès à vos données privées iCloud. Vous pouvez désactiver la synchronisation à tout moment dans <em>Réglages → Sauvegarde iCloud</em>.</li>
+          </ul>
+
+          <h2>4. Données publiques en lecture seule</h2>
+          <p>L'application télécharge uniquement des données sportives publiques en lecture seule depuis le <strong>CloudKit Public Database</strong> d'Apple (<code>FeedSnapshot</code>), sans transmettre de données personnelles au développeur.</p>
+
+          <h2>5. Notifications</h2>
+          <p>GoalSlip utilise exclusivement des <strong>notifications locales</strong> programmées sur l'appareil. Aucun jeton push n'est collecté ni envoyé à des serveurs externes.</p>
+
+          <h2>6. Conservation et suppression</h2>
+          <ul>
+            <li>Vous pouvez supprimer vos sélections enregistrées à tout moment depuis l'application.</li>
+            <li>Vous pouvez gérer ou supprimer vos données iCloud dans les réglages iOS (<em>Réglages → [Votre nom] → iCloud</em>).</li>
+            <li>La désinstallation supprime les préférences locales et le cache téléchargé.</li>
+          </ul>
+
+          <h2>7. Vos droits (RGPD)</h2>
+          <p>Pour toute question liée au RGPD (y compris pour les e-mails envoyés volontairement au support), contactez <a class="inline-link" href="mailto:rantime.dev+goalslip@gmail.com">rantime.dev+goalslip@gmail.com</a>. Vous disposez également du droit d'introduire une réclamation auprès de votre autorité de protection des données.</p>
+
+          <h2>8. Réservé aux adultes (18+)</h2>
+          <p>GoalSlip propose des analyses statistiques liées à des cotes sportives et s'adresse exclusivement aux personnes majeures (<strong>18+</strong>).</p>
+        `
+      },
+      de: {
+        pageTitle: "Datenschutzerklärung - GoalSlip",
+        title: "Datenschutzerklärung",
+        lastUpdated: "Zuletzt aktualisiert: 25. Dezember 2026",
+        nav: { privacy: "Datenschutz", terms: "Nutzungsbedingungen", support: "Support & FAQ" },
+        supportLabel: "Support",
+        content: `
+          <h2>1. Verantwortlicher</h2>
+          <p><strong>GoalSlip</strong> ist eine informative Fußball-Analyse-App, entwickelt und betrieben von <strong>Rantime</strong>.</p>
+          <p>Bei Fragen zum Datenschutz erreichst du uns unter:<br>
+          <a class="contact-badge" href="mailto:rantime.dev+goalslip@gmail.com?subject=GoalSlip%20Privacy">rantime.dev+goalslip@gmail.com</a></p>
+
+          <div class="highlight-box">
+            <p><strong>Ohne Konto &amp; ohne Tracking:</strong> GoalSlip funktioniert ohne Registrierung oder Login, erhebt keine personenbezogenen Daten für den Entwickler (<code>NSPrivacyTracking = false</code>) und enthält keine Werbe- oder Analyse-SDKs von Drittanbietern.</p>
+          </div>
+
+          <h2>2. Vom Entwickler erhobene Daten</h2>
+          <p>Der Entwickler <strong>erhebt, speichert auf eigenen Servern, verkauft oder teilt keine</strong> personenbezogenen Daten, Werbe-IDs (IDFA), Standortdaten oder Nutzungsprofile.</p>
+
+          <h2>3. Lokal und in der privaten iCloud gespeicherte Daten</h2>
+          <ul>
+            <li><strong>Lokale Einstellungen (<code>UserDefaults</code>):</strong> 18+-Bestätigung, bevorzugte Ligen, Standardprofil, Erinnerungen und Berechnungsoptionen werden ausschließlich auf dem Gerät gespeichert.</li>
+            <li><strong>Gespeicherter Verlauf (SwiftData + privates CloudKit):</strong> gespeicherte Tippscheine bleiben auf deinem Gerät und werden bei aktiver iCloud-Synchronisierung in deiner persönlichen <strong>CloudKit Private Database</strong> von Apple gespeichert (<code>iCloud.com.rantime.goalslip</code>).</li>
+            <li><strong>Kein Zugriff durch den Entwickler:</strong> der Entwickler hat keinen Zugriff auf deine privaten iCloud-Daten. Die Synchronisierung lässt sich jederzeit unter <em>Einstellungen → iCloud-Backup</em> deaktivieren.</li>
+          </ul>
+
+          <h2>4. Öffentliche Sportdaten (nur lesend)</h2>
+          <p>Spielpläne, statistische Analysen, Richtquoten und Ausfallmeldungen werden ausschließlich lesend aus der <strong>CloudKit Public Database</strong> von Apple (<code>FeedSnapshot</code>) geladen, ohne personenbezogene Daten an den Entwickler zu senden.</p>
+
+          <h2>5. Mitteilungen</h2>
+          <p>GoalSlip nutzt ausschließlich <strong>lokale Mitteilungen</strong> direkt auf dem Gerät. Es werden keine Push-Tokens erhoben oder an externe Server übertragen.</p>
+
+          <h2>6. Speicherung und Löschung</h2>
+          <ul>
+            <li>Gespeicherte Einträge können jederzeit direkt in der App gelöscht werden.</li>
+            <li>iCloud-Daten kannst du in den iOS-Einstellungen verwalten oder löschen (<em>Einstellungen → [Dein Name] → iCloud</em>).</li>
+            <li>Beim Deinstallieren werden lokale Einstellungen und der Cache vom Gerät entfernt.</li>
+          </ul>
+
+          <h2>7. Deine Rechte (DSGVO)</h2>
+          <p>Bei Anliegen nach der DSGVO (einschließlich freiwillig an den Support gesendeter E-Mails) kontaktiere <a class="inline-link" href="mailto:rantime.dev+goalslip@gmail.com">rantime.dev+goalslip@gmail.com</a>. Zudem hast du das Recht auf Beschwerde bei einer zuständigen Datenschutzaufsichtsbehörde.</p>
+
+          <h2>8. Altersbeschränkung (18+)</h2>
+          <p>GoalSlip enthält statistische Analysen im Zusammenhang mit Sportquoten und richtet sich ausschließlich an Volljährige (<strong>18+</strong>).</p>
+        `
+      },
+      pt: {
+        pageTitle: "Política de Privacidade - GoalSlip",
+        title: "Política de Privacidade",
+        lastUpdated: "Última atualização: 25 de dezembro de 2026",
+        nav: { privacy: "Privacidade", terms: "Termos de Serviço", support: "Suporte e FAQ" },
+        supportLabel: "Suporte",
+        content: `
+          <h2>1. Responsável pelo tratamento</h2>
+          <p><strong>GoalSlip</strong> é uma aplicação informativa de análise estatística de futebol desenvolvida e gerida por <strong>Rantime</strong>.</p>
+          <p>Para qualquer dúvida sobre privacidade, contacte-nos em:<br>
+          <a class="contact-badge" href="mailto:rantime.dev+goalslip@gmail.com?subject=GoalSlip%20Privacy">rantime.dev+goalslip@gmail.com</a></p>
+
+          <div class="highlight-box">
+            <p><strong>Sem conta e sem rastreamento:</strong> o GoalSlip funciona sem registo ou login, não recolhe dados pessoais pelo programador (<code>NSPrivacyTracking = false</code>) e não integra SDKs de publicidade ou análise de terceiros.</p>
+          </div>
+
+          <h2>2. Dados recolhidos pelo programador</h2>
+          <p>O programador <strong>não recolhe, não armazena em servidores próprios, não vende nem partilha</strong> dados pessoais, identificadores publicitários (IDFA), localização ou perfis de utilização.</p>
+
+          <h2>3. Dados guardados no dispositivo e no iCloud privado</h2>
+          <ul>
+            <li><strong>Preferências locais (<code>UserDefaults</code>):</strong> confirmação 18+, ligas preferidas, perfil predefinido, lembretes e opções de cálculo são guardados apenas no dispositivo.</li>
+            <li><strong>Histórico guardado (SwiftData + CloudKit privado):</strong> os boletins guardados permanecem no dispositivo e, se a sincronização iCloud estiver ativa, são guardados na sua <strong>CloudKit Private Database</strong> pessoal da Apple (<code>iCloud.com.rantime.goalslip</code>).</li>
+            <li><strong>Acesso exclusivo do utilizador:</strong> o programador não tem acesso aos seus dados privados no iCloud. Pode desativar a sincronização a qualquer momento em <em>Definições → Cópia de segurança iCloud</em>.</li>
+          </ul>
+
+          <h2>4. Dados públicos só de leitura</h2>
+          <p>Para apresentar calendários, análises estatísticas, odds indicativas e ausências, a aplicação descarrega apenas dados desportivos públicos só de leitura a partir da <strong>CloudKit Public Database</strong> da Apple (<code>FeedSnapshot</code>), sem enviar dados pessoais ao programador.</p>
+
+          <h2>5. Notificações</h2>
+          <p>O GoalSlip utiliza exclusivamente <strong>notificações locais</strong> agendadas no dispositivo. Nenhum token push é recolhido ou enviado para servidores externos.</p>
+
+          <h2>6. Conservação e eliminação</h2>
+          <ul>
+            <li>Pode eliminar boletins guardados a qualquer momento diretamente na aplicação.</li>
+            <li>Pode gerir ou apagar dados do iCloud nas definições do iOS (<em>Definições → [O seu nome] → iCloud</em>).</li>
+            <li>A desinstalação remove as preferências locais e a cache descarregada do dispositivo.</li>
+          </ul>
+
+          <h2>7. Direitos RGPD</h2>
+          <p>Para qualquer pedido ao abrigo do RGPD (incluindo e-mails enviados voluntariamente para o suporte), contacte <a class="inline-link" href="mailto:rantime.dev+goalslip@gmail.com">rantime.dev+goalslip@gmail.com</a>. Tem ainda o direito de apresentar reclamação junto da autoridade de proteção de dados competente.</p>
+
+          <h2>8. Restrição de idade (18+)</h2>
+          <p>O GoalSlip apresenta análises estatísticas relacionadas com odds desportivas e destina-se exclusivamente a maiores de <strong>18 anos</strong>.</p>
+        `
+      }
+    };
+
+    function updateInternalLinks(lang, navLabels) {
+      document.querySelectorAll('a[data-nav]').forEach(a => {
+        const key = a.getAttribute('data-nav');
+        a.setAttribute('href', key + '.html?lang=' + lang);
+        if (navLabels && navLabels[key]) {
+          a.textContent = navLabels[key];
+        }
+      });
+    }
+
+    function setLang(lang) {
+      if (!translations[lang]) lang = 'it';
+      const data = translations[lang];
+      document.title = data.pageTitle;
+      document.getElementById('title').innerText = data.title;
+      document.getElementById('lastUpdated').innerText = data.lastUpdated;
+      document.getElementById('content').innerHTML = data.content;
+      document.getElementById('footerSupportLabel').innerText = data.supportLabel;
+      document.documentElement.lang = lang;
+
+      updateInternalLinks(lang, data.nav);
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+
+      try {
+        const url = new URL(window.location);
+        url.searchParams.set('lang', lang);
+        window.history.replaceState({}, '', url);
+      } catch (e) {}
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const requestedLang = params.get('lang');
+    const browserLang = (navigator.language || navigator.userLanguage || '').substring(0, 2).toLowerCase();
+
+    if (requestedLang && translations[requestedLang]) {
+      setLang(requestedLang);
+    } else if (browserLang && translations[browserLang]) {
+      setLang(browserLang);
+    } else {
+      setLang('it');
+    }
+  </script>
+</body>
+</html>

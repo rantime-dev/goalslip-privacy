@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supporto &amp; FAQ - GoalSlip</title>
+  <meta name="description" content="Supporto, contatti e domande frequenti (FAQ) per GoalSlip.">
+  <link rel="icon" type="image/png" href="goalslip_icon.png">
+  <style>
+    :root {
+      --bg-color: #0a0b0a;
+      --card-bg: rgba(22, 24, 23, 0.85);
+      --card-border: rgba(255, 255, 255, 0.09);
+      --primary: #b8ff14;
+      --primary-ink: #0d0f0d;
+      --primary-glow: rgba(184, 255, 20, 0.22);
+      --text-main: #f5f7f5;
+      --text-muted: #a6afa8;
+      --text-dim: #737d75;
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      background-image: radial-gradient(circle at 50% -10%, rgba(184, 255, 20, 0.08), transparent 45%);
+      color: var(--text-main);
+      line-height: 1.65;
+      padding: 32px 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+      padding: 16px 0;
+    }
+
+    .logo-container {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 10px 20px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      box-shadow: 0 8px 24px var(--primary-glow);
+    }
+
+    .logo-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-name {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: var(--text-main);
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .nav-links {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+      background: rgba(184, 255, 20, 0.12);
+      border-color: rgba(184, 255, 20, 0.35);
+    }
+
+    .nav-links a.active {
+      color: var(--primary-ink);
+      background: var(--primary);
+      border-color: var(--primary);
+      box-shadow: 0 4px 14px var(--primary-glow);
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: var(--primary-ink);
+      box-shadow: 0 4px 12px var(--primary-glow);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 30px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2:first-of-type {
+      margin-top: 0;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 18px;
+      background: var(--primary);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    p {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 16px;
+    }
+
+    p strong {
+      color: var(--text-main);
+    }
+
+    a.inline-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    a.inline-link:hover {
+      text-decoration: underline;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin: 18px 0 8px;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: var(--primary-ink);
+      font-weight: 800;
+      font-size: 14px;
+      text-decoration: none;
+      box-shadow: 0 6px 18px var(--primary-glow);
+      transition: transform 0.15s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .contact-badge {
+      display: inline-block;
+      padding: 8px 14px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .faq-item {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 18px 0;
+    }
+
+    .faq-item:first-of-type {
+      border-top: none;
+      padding-top: 4px;
+    }
+
+    .faq-item:last-of-type {
+      padding-bottom: 0;
+    }
+
+    .faq-q {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .faq-a {
+      color: var(--text-muted);
+      font-size: 14.5px;
+      margin-bottom: 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 0 16px;
+      color: var(--text-dim);
+      font-size: 13px;
+    }
+
+    footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 22px 18px;
+      }
+      h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo-container">
+        <img src="goalslip_icon.png" alt="GoalSlip Icon" class="logo-badge">
+        <span class="brand-name">GoalSlip</span>
+      </div>
+      <h1 id="title">Supporto &amp; FAQ</h1>
+      <p class="subtitle" id="lastUpdated">Hai bisogno di aiuto con GoalSlip? Siamo qui per te.</p>
+
+      <nav class="nav-links" aria-label="Documentazione legale">
+        <a href="privacy.html" data-nav="privacy">Informativa Privacy</a>
+        <a href="terms.html" data-nav="terms">Termini di Servizio</a>
+        <a href="support.html" class="active" data-nav="support">Supporto &amp; FAQ</a>
+      </nav>
+
+      <div class="lang-switcher" role="group" aria-label="Language switcher">
+        <button class="lang-btn" data-lang="it" onclick="setLang('it')">IT</button>
+        <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
+        <button class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
+        <button class="lang-btn" data-lang="de" onclick="setLang('de')">DE</button>
+        <button class="lang-btn" data-lang="pt" onclick="setLang('pt')">PT</button>
+      </div>
+    </header>
+
+    <main class="card" id="content"></main>
+
+    <footer>
+      <p>© 2026 GoalSlip • Rantime • <span id="footerSupportLabel">Supporto</span>: <a href="mailto:rantime.dev+goalslip@gmail.com">rantime.dev+goalslip@gmail.com</a></p>
+      <p style="margin-top: 8px;">
+        <a href="privacy.html" data-nav="privacy">Informativa Privacy</a> •
+        <a href="terms.html" data-nav="terms">Termini di Servizio</a> •
+        <a href="support.html" data-nav="support">Supporto &amp; FAQ</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    const translations = {
+      it: {
+        pageTitle: "Supporto & FAQ - GoalSlip",
+        title: "Supporto & FAQ",
+        lastUpdated: "Hai bisogno di aiuto con GoalSlip? Siamo qui per te.",
+        nav: { privacy: "Informativa Privacy", terms: "Termini di Servizio", support: "Supporto & FAQ" },
+        supportLabel: "Supporto",
+        content: `
+          <h2>Contatta il supporto</h2>
+          <p>Per segnalazioni di bug, suggerimenti o domande sull'app puoi scriverci direttamente via email. Cerchiamo di rispondere entro 48 ore lavorative.</p>
+          <div class="cta-row">
+            <a class="cta-btn" href="mailto:rantime.dev+goalslip@gmail.com?subject=GoalSlip%20Support">Scrivici via email</a>
+            <span class="contact-badge">rantime.dev+goalslip@gmail.com</span>
+          </div>
+
+          <h2>Domande frequenti (FAQ)</h2>
+
+          <div class="faq-item">
+            <p class="faq-q">GoalSlip permette di piazzare scommesse o garantisce vincite?</p>
+            <p class="faq-a">No. GoalSlip è un'app puramente informativa e statistica riservata ai maggiorenni (18+). Non è un bookmaker, non gestisce denaro reale né valute virtuali e non fornisce alcuna garanzia di vincita.</p>
+          </div>
+
+          <div class="faq-item">
+            <p class="faq-q">Serve un account? Perdo le schedine se reinstallo l'app?</p>
+            <p class="faq-a">Non serve alcun account o login. Se hai iCloud attivo su iPhone (impostazione predefinita in app), le schedine salvate nello storico si sincronizzano automaticamente nel tuo iCloud privato e vengono recuperate alla reinstallazione. Le preferenze locali (campionati preferiti, profilo predefinito, notifiche) vengono reimpostate alla reinstallazione.</p>
+          </div>
+
+          <div class="faq-item">
+            <p class="faq-q">Come si aggiornano partite, quote e assenze? Funziona offline?</p>
+            <p class="faq-a">I dati si aggiornano automaticamente tramite un feed pubblico di sola lettura. L'app mantiene in cache locale l'ultimo aggiornamento scaricato, così puoi consultarlo anche senza connessione.</p>
+          </div>
+
+          <div class="faq-item">
+            <p class="faq-q">Come gestisco le notifiche?</p>
+            <p class="faq-a">Puoi attivare o disattivare il promemoria giornaliero e gli avvisi pre-calcio d'inizio da <em>Impostazioni → Notifiche</em> in app oppure dalle impostazioni di sistema di iOS. Tutte le notifiche sono locali e gestite direttamente sul tuo dispositivo.</p>
+          </div>
+
+          <div class="faq-item">
+            <p class="faq-q">Hai bisogno di supporto per il gioco responsabile?</p>
+            <p class="faq-a">In Italia è attivo il Telefono Verde Nazionale per le problematiche legate al Gioco d'Azzardo dell'Istituto Superiore di Sanità: <a class="inline-link" href="tel://800558822">800 558822</a> (<a class="inline-link" href="https://www.iss.it" target="_blank" rel="noopener noreferrer">iss.it</a>). Negli altri Paesi puoi rivolgerti ai servizi nazionali competenti.</p>
+          </div>
+        `
+      },
+      en: {
+        pageTitle: "Support & FAQ - GoalSlip",
+        title: "Support & FAQ",
+        lastUpdated: "Need help with GoalSlip? We are here for you.",
+        nav: { privacy: "Privacy Policy", terms: "Terms of Service", support: "Support & FAQ" },
+        supportLabel: "Support",
+        content: `
+          <h2>Contact Support</h2>
+          <p>For bug reports, feedback, or questions about the app, feel free to email us directly. We aim to reply within 48 business hours.</p>
+          <div class="cta-row">
+            <a class="cta-btn" href="mailto:rantime.dev+goalslip@gmail.com?subject=GoalSlip%20Support">Email Support</a>
+            <span class="contact-badge">rantime.dev+goalslip@gmail.com</span>
+          </div>
+
+          <h2>Frequently Asked Questions (FAQ)</h2>
+
+          <div class="faq-item">
+            <p class="faq-q">Can I place bets in GoalSlip or are winnings guaranteed?</p>
+            <p class="faq-a">No. GoalSlip is a strictly informational and statistical app intended for adults (18+). It is not a bookmaker, handles neither real money nor virtual currency, and makes no guarantee of winnings.</p>
+          </div>
+
+          <div class="faq-item">
+            <p class="faq-q">Do I need an account? Will I lose saved slips if I reinstall the app?</p>
+            <p class="faq-a">No account or login is required. With iCloud enabled on your iPhone (default in the app), your saved slips sync automatically to your private iCloud database and are restored upon reinstall. Local preferences (favorite leagues, default profile, notification settings) reset when reinstalling.</p>
+          </div>
+
+          <div class="faq-item">
+            <p class="faq-q">How do fixtures, odds, and absences update? Does it work offline?</p>
+            <p class="faq-a">Data updates automatically from a read-only public feed. The app caches the latest downloaded snapshot on your device so you can browse it even offline.</p>
+          </div>
+
+          <div class="faq-item">
+            <p class="faq-q">How do I manage notifications?</p>
+            <p class="faq-a">You can toggle daily reminders and pre-kickoff alerts under <em>Settings → Notifications</em> inside the app or in iOS Settings. All notifications are local and scheduled directly on your device.</p>
+          </div>
+
+          <div class="faq-item">
+            <p class="faq-q">Do you need responsible gaming support?</p>
+            <p class="faq-a">In Italy, call the free ISS National Helpline at <a class="inline-link" href="tel://800558822">800 558822</a> or visit <a class="inline-link" href="https://www.iss.it" target="_blank" rel="noopener noreferrer">iss.it</a>. Outside Italy, please contact your national responsible gaming helpline.</p>
+          </div>
+        `
+      },
+      es: {
+        pageTitle: "Soporte y FAQ - GoalSlip",
+        title: "Soporte y FAQ",
+        lastUpdated: "¿Necesitas ayuda con GoalSlip? Estamos aquí para ayudarte.",
+        nav: { privacy: "Política de Privacidad", terms: "Términos del Servicio", support: "Soporte y FAQ" },
+        supportLabel: "Soporte",
+        content: `
+          <h2>Contactar con soporte</h2>
+          <p>Para informar errores, enviar sugerencias o resolver dudas sobre la app, escríbenos por correo electrónico. Respondemos habitualmente en un plazo de 48 horas laborables.</p>
+          <div class="cta-row">
+            <a class="cta-btn" href="mailto:rantime.dev+goalslip@gmail.com?subject=GoalSlip%20Support">Enviar correo</a>
+            <span class="contact-badge">rantime.dev+goalslip@gmail.com</span>
+          </div>
+
+          <h2>Preguntas frecuentes (FAQ)</h2>
+
+          <div class="faq-item">
+            <p class="faq-q">¿GoalSlip permite realizar apuestas o garantiza ganancias?</p>
+            <p class="faq-a">No. GoalSlip es una app puramente informativa y estadística para mayores de 18 años. No es una casa de apuestas, no gestiona dinero real ni moneda virtual y no garantiza resultados.</p>
+          </div>
+
+          <div class="faq-item">
+            <p class="faq-q">¿Necesito una cuenta? ¿Pierdo mis boletos al reinstalar?</p>
+            <p class="faq-a">No necesitas cuenta ni inicio de sesión. Si tienes iCloud activo en tu iPhone, los boletos guardados se sincronizan automáticamente en tu iCloud privado y se recuperan al reinstalar. Las preferencias locales se restablecen al reinstalar.</p>
+          </div>
+
+          <div class="faq-item">
+            <p class="faq-q">¿Cómo se actualizan los datos? ¿Funciona sin conexión?</p>
+            <p class="faq-a">Partidos, cuotas y bajas se actualizan periódicamente desde un feed público de solo lectura. La app guarda en caché la última versión para consulta sin conexión.</p>
+          </div>
+
+          <div class="faq-item">
+            <p class="faq-q">¿Cómo gestiono las notificaciones?</p>
+            <p class="faq-a">Desde <em>Ajustes → Notificaciones</em> dentro de la app o en los ajustes de iOS. Todas son notificaciones locales.</p>
+          </div>
+
+          <div class="faq-item">
+            <p class="faq-q">¿Necesitas ayuda para el juego responsable?</p>
+            <p class="faq-a">En Italia está disponible la línea gratuita del ISS: <a class="inline-link" href="tel://800558822">800 558822</a> (<a class="inline-link" href="https://www.iss.it" target="_blank" rel="noopener noreferrer">iss.it</a>). En otros países, consulta los servicios nacionales competentes.</p>
+          </div>
+        `
+      },
+      fr: {
+        pageTitle: "Support & FAQ - GoalSlip",
+        title: "Support & FAQ",
+        lastUpdated: "Besoin d'aide avec GoalSlip ? Nous sommes là pour vous.",
+        nav: { privacy: "Confidentialité", terms: "Conditions d'utilisation", support: "Support & FAQ" },
+        supportLabel: "Support",
+        content: `
+          <h2>Contacter le support</h2>
+          <p>Pour signaler un bug, proposer une amélioration ou poser une question, écrivez-nous par e-mail. Nous répondons généralement sous 48 heures ouvrées.</p>
+          <div class="cta-row">
+            <a class="cta-btn" href="mailto:rantime.dev+goalslip@gmail.com?subject=GoalSlip%20Support">Envoyer un e-mail</a>
+            <span class="contact-badge">rantime.dev+goalslip@gmail.com</span>
+          </div>
+
+          <h2>Questions fréquentes (FAQ)</h2>
+
+          <div class="faq-item">
+            <p class="faq-q">Peut-on parier sur GoalSlip ou les gains sont-ils garantis ?</p>
+            <p class="faq-a">Non. GoalSlip est une application purement informative et statistique réservée aux adultes (18+). Ce n'est pas un bookmaker, elle ne gère ni argent réel ni monnaie virtuelle et ne garantit aucun gain.</p>
+          </div>
+
+          <div class="faq-item">
+            <p class="faq-q">Faut-il un compte ? Vais-je perdre mon historique en réinstallant ?</p>
+            <p class="faq-a">Aucun compte n'est requis. Si iCloud est activé sur votre iPhone, vos sélections enregistrées sont synchronisées automatiquement dans votre iCloud privé et restaurées après réinstallation. Les préférences locales sont réinitialisées.</p>
+          </div>
+
+          <div class="faq-item">
+            <p class="faq-q">Comment les données sont-elles mises à jour ? Hors ligne ?</p>
+            <p class="faq-a">Les matchs, cotes et absences sont mis à jour automatiquement depuis un flux public en lecture seule. Le dernier téléchargement est conservé en cache pour une consultation hors ligne.</p>
+          </div>
+
+          <div class="faq-item">
+            <p class="faq-q">Comment gérer les notifications ?</p>
+            <p class="faq-a">Rendez-vous dans <em>Réglages → Notifications</em> dans l'application ou dans les réglages iOS. Toutes les notifications sont locales.</p>
+          </div>
+
+          <div class="faq-item">
+            <p class="faq-q">Besoin d'aide pour le jeu responsable ?</p>
+            <p class="faq-a">En Italie : ligne gratuite ISS <a class="inline-link" href="tel://800558822">800 558822</a> (<a class="inline-link" href="https://www.iss.it" target="_blank" rel="noopener noreferrer">iss.it</a>). Dans les autres pays, contactez les services d'aide nationaux.</p>
+          </div>
+        `
+      },
+      de: {
+        pageTitle: "Support & FAQ - GoalSlip",
+        title: "Support & FAQ",
+        lastUpdated: "Brauchst du Hilfe mit GoalSlip? Wir sind für dich da.",
+        nav: { privacy: "Datenschutz", terms: "Nutzungsbedingungen", support: "Support & FAQ" },
+        supportLabel: "Support",
+        content: `
+          <h2>Support kontaktieren</h2>
+          <p>Bei Fehlermeldungen, Feedback oder Fragen zur App schreibe uns einfach eine E-Mail. Wir antworten in der Regel innerhalb von 48 Arbeitsstunden.</p>
+          <div class="cta-row">
+            <a class="cta-btn" href="mailto:rantime.dev+goalslip@gmail.com?subject=GoalSlip%20Support">E-Mail schreiben</a>
+            <span class="contact-badge">rantime.dev+goalslip@gmail.com</span>
+          </div>
+
+          <h2>Häufige Fragen (FAQ)</h2>
+
+          <div class="faq-item">
+            <p class="faq-q">Kann man in GoalSlip wetten oder werden Gewinne garantiert?</p>
+            <p class="faq-a">Nein. GoalSlip ist eine rein informative Statistik-App für Volljährige (18+). Sie ist kein Buchmacher, verwaltet weder echtes Geld noch virtuelle Währungen und gibt keine Gewinngarantie.</p>
+          </div>
+
+          <div class="faq-item">
+            <p class="faq-q">Brauche ich ein Konto? Gehen gespeicherte Einträge beim Neuinstallieren verloren?</p>
+            <p class="faq-a">Kein Konto oder Login nötig. Ist iCloud auf deinem iPhone aktiv, werden gespeicherte Tippscheine automatisch in deiner privaten iCloud gesichert und nach einer Neuinstallation wiederhergestellt. Lokale Einstellungen werden dabei zurückgesetzt.</p>
+          </div>
+
+          <div class="faq-item">
+            <p class="faq-q">Wie werden Spiele, Quoten und Ausfälle aktualisiert? Geht das offline?</p>
+            <p class="faq-a">Die Daten werden automatisch über einen öffentlichen Read-only-Feed aktualisiert und lokal zwischengespeichert, sodass sie auch offline verfügbar sind.</p>
+          </div>
+
+          <div class="faq-item">
+            <p class="faq-q">Wie verwalte ich Mitteilungen?</p>
+            <p class="faq-a">In der App unter <em>Einstellungen → Mitteilungen</em> oder in den iOS-Einstellungen. Alle Mitteilungen sind lokal auf deinem Gerät geplant.</p>
+          </div>
+
+          <div class="faq-item">
+            <p class="faq-q">Hilfe zu verantwortungsvollem Spielen?</p>
+            <p class="faq-a">In Italien: kostenlose ISS-Hotline <a class="inline-link" href="tel://800558822">800 558822</a> (<a class="inline-link" href="https://www.iss.it" target="_blank" rel="noopener noreferrer">iss.it</a>). In anderen Ländern wende dich bitte an nationale Beratungsstellen.</p>
+          </div>
+        `
+      },
+      pt: {
+        pageTitle: "Suporte e FAQ - GoalSlip",
+        title: "Suporte e FAQ",
+        lastUpdated: "Precisa de ajuda com o GoalSlip? Estamos aqui para ajudar.",
+        nav: { privacy: "Privacidade", terms: "Termos de Serviço", support: "Suporte e FAQ" },
+        supportLabel: "Suporte",
+        content: `
+          <h2>Contactar o suporte</h2>
+          <p>Para reportar problemas, enviar sugestões ou esclarecer dúvidas, escreva-nos por e-mail. Respondemos normalmente em até 48 horas úteis.</p>
+          <div class="cta-row">
+            <a class="cta-btn" href="mailto:rantime.dev+goalslip@gmail.com?subject=GoalSlip%20Support">Enviar e-mail</a>
+            <span class="contact-badge">rantime.dev+goalslip@gmail.com</span>
+          </div>
+
+          <h2>Perguntas frequentes (FAQ)</h2>
+
+          <div class="faq-item">
+            <p class="faq-q">O GoalSlip permite fazer apostas ou garante ganhos?</p>
+            <p class="faq-a">Não. O GoalSlip é uma aplicação puramente informativa e estatística para maiores de 18 anos. Não é uma casa de apostas, não gere dinheiro real nem moeda virtual e não garante resultados.</p>
+          </div>
+
+          <div class="faq-item">
+            <p class="faq-q">Preciso de conta? Perco o histórico se reinstalar a app?</p>
+            <p class="faq-a">Não precisa de conta nem login. Com o iCloud ativo no iPhone, o histórico guardado é sincronizado automaticamente no seu iCloud privado e recuperado após reinstalação. As preferências locais são repostas ao reinstalar.</p>
+          </div>
+
+          <div class="faq-item">
+            <p class="faq-q">Como são atualizados jogos, odds e ausências? Funciona offline?</p>
+            <p class="faq-a">Os dados são atualizados automaticamente a partir de um feed público só de leitura e guardados em cache no dispositivo para consulta offline.</p>
+          </div>
+
+          <div class="faq-item">
+            <p class="faq-q">Como giro as notificações?</p>
+            <p class="faq-a">Em <em>Definições → Notificações</em> na aplicação ou nas definições do iOS. Todas as notificações são locais.</p>
+          </div>
+
+          <div class="faq-item">
+            <p class="faq-q">Precisa de apoio para jogo responsável?</p>
+            <p class="faq-a">Em Itália: linha gratuita ISS <a class="inline-link" href="tel://800558822">800 558822</a> (<a class="inline-link" href="https://www.iss.it" target="_blank" rel="noopener noreferrer">iss.it</a>). Noutros países, consulte os serviços nacionais competentes.</p>
+          </div>
+        `
+      }
+    };
+
+    function updateInternalLinks(lang, navLabels) {
+      document.querySelectorAll('a[data-nav]').forEach(a => {
+        const key = a.getAttribute('data-nav');
+        a.setAttribute('href', key + '.html?lang=' + lang);
+        if (navLabels && navLabels[key]) {
+          a.textContent = navLabels[key];
+        }
+      });
+    }
+
+    function setLang(lang) {
+      if (!translations[lang]) lang = 'it';
+      const data = translations[lang];
+      document.title = data.pageTitle;
+      document.getElementById('title').innerText = data.title;
+      document.getElementById('lastUpdated').innerText = data.lastUpdated;
+      document.getElementById('content').innerHTML = data.content;
+      document.getElementById('footerSupportLabel').innerText = data.supportLabel;
+      document.documentElement.lang = lang;
+
+      updateInternalLinks(lang, data.nav);
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+
+      try {
+        const url = new URL(window.location);
+        url.searchParams.set('lang', lang);
+        window.history.replaceState({}, '', url);
+      } catch (e) {}
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const requestedLang = params.get('lang');
+    const browserLang = (navigator.language || navigator.userLanguage || '').substring(0, 2).toLowerCase();
+
+    if (requestedLang && translations[requestedLang]) {
+      setLang(requestedLang);
+    } else if (browserLang && translations[browserLang]) {
+      setLang(browserLang);
+    } else {
+      setLang('it');
+    }
+  </script>
+</body>
+</html>
