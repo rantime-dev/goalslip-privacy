@@ -304,7 +304,7 @@
         <span class="brand-name">GoalSlip</span>
       </div>
       <h1 id="title">Informativa sulla Privacy</h1>
-      <p class="subtitle" id="lastUpdated">Ultimo aggiornamento: 25 dicembre 2026</p>
+      <p class="subtitle" id="lastUpdated">Ultimo aggiornamento: 27 dicembre 2026</p>
 
       <nav class="nav-links" aria-label="Documentazione legale">
         <a href="privacy.html" class="active" data-nav="privacy">Informativa Privacy</a>
@@ -339,7 +339,7 @@
       it: {
         pageTitle: "Informativa sulla Privacy - GoalSlip",
         title: "Informativa sulla Privacy",
-        lastUpdated: "Ultimo aggiornamento: 25 dicembre 2026",
+        lastUpdated: "Ultimo aggiornamento: 27 dicembre 2026",
         nav: { privacy: "Informativa Privacy", terms: "Termini di Servizio", support: "Supporto & FAQ" },
         supportLabel: "Supporto",
         content: `
@@ -365,11 +365,12 @@
           <h2>4. Dati pubblici in sola lettura</h2>
           <p>Per mostrare calendari, analisi statistiche, quote indicative e aggiornamenti sulle assenze, l'app scarica unicamente dati pubblici sportivi in sola lettura dal <strong>CloudKit Public Database</strong> di Apple (<code>FeedSnapshot</code>). Queste richieste non inviano dati personali dell'utente allo sviluppatore.</p>
 
-          <h2>5. Notifiche</h2>
-          <p>GoalSlip utilizza esclusivamente <strong>notifiche locali</strong> programmate direttamente sul dispositivo (promemoria giornaliero e avvisi pre-calcio d'inizio sulle schedine salvate). Nessun token di notifica push viene raccolto o trasmesso a server esterni dello sviluppatore.</p>
+          <h2>5. Notifiche e sincronizzazione in background</h2>
+          <p>GoalSlip utilizza esclusivamente <strong>notifiche locali</strong> programmate direttamente sul dispositivo (promemoria giornaliero e avvisi pre-calcio d'inizio sulle schedine salvate). La capacità di sistema per aggiornamenti in background (<code>remote-notification</code>) è utilizzata unicamente dal framework nativo Apple CloudKit per mantenere sincronizzato il tuo database iCloud privato tra dispositivi: nessun token push (APNs) viene letto, raccolto o trasmesso a server esterni dello sviluppatore.</p>
 
           <h2>6. Conservazione ed eliminazione dei dati</h2>
           <ul>
+            <li>Puoi eliminare singole schedine dallo Storico oppure cancellare <strong>tutto lo storico salvato</strong> in un solo passaggio da <em>Impostazioni → Backup iCloud privato → Elimina tutto lo storico salvato</em> (la cancellazione si propaga anche al tuo iCloud privato se attivo).</li>
             <li>Puoi eliminare singole schedine salvate in qualsiasi momento direttamente dall'app.</li>
             <li>Puoi gestire o cancellare i dati salvati su iCloud dalle impostazioni di sistema iOS (<em>Impostazioni → [Il tuo nome] → iCloud</em>).</li>
             <li>La disinstallazione dell'app rimuove le preferenze locali e la cache scaricata sul dispositivo.</li>
@@ -386,7 +387,7 @@
       en: {
         pageTitle: "Privacy Policy - GoalSlip",
         title: "Privacy Policy",
-        lastUpdated: "Last updated: December 25, 2026",
+        lastUpdated: "Last updated: December 27, 2026",
         nav: { privacy: "Privacy Policy", terms: "Terms of Service", support: "Support & FAQ" },
         supportLabel: "Support",
         content: `
@@ -412,11 +413,12 @@
           <h2>4. Read-Only Public Sports Feed</h2>
           <p>To display schedules, statistical insights, indicative odds, and absence updates, the app fetches read-only public sports data from Apple's <strong>CloudKit Public Database</strong> (<code>FeedSnapshot</code>). These requests do not send personal user data to the developer.</p>
 
-          <h2>5. Notifications</h2>
-          <p>GoalSlip uses only <strong>local notifications</strong> scheduled directly on your device (daily reminders and pre-kickoff alerts for saved slips). No push notification tokens are collected or sent to external developer servers.</p>
+          <h2>5. Notifications &amp; Background Sync</h2>
+          <p>GoalSlip uses only <strong>local notifications</strong> scheduled directly on your device (daily reminder and pre-kickoff alerts for saved slips). The system background capability (<code>remote-notification</code>) is used exclusively by Apple's native CloudKit framework to keep your private iCloud database in sync across devices: no push token (APNs) is ever read, collected, or transmitted to developer servers.</p>
 
           <h2>6. Retention &amp; Deletion</h2>
           <ul>
+            <li>You can delete individual slips from History or erase <strong>all saved history</strong> at once via <em>Settings → Private iCloud backup → Delete all saved history</em> (deletion also syncs to your private iCloud when enabled).</li>
             <li>You can delete saved slips anytime directly inside the app.</li>
             <li>You can manage or delete iCloud app data from iOS system settings (<em>Settings → [Your Name] → iCloud</em>).</li>
             <li>Uninstalling the app removes local preferences and cached feed files from the device.</li>
@@ -433,7 +435,7 @@
       es: {
         pageTitle: "Política de Privacidad - GoalSlip",
         title: "Política de Privacidad",
-        lastUpdated: "Última actualización: 25 de diciembre de 2026",
+        lastUpdated: "Última actualización: 27 de diciembre de 2026",
         nav: { privacy: "Política de Privacidad", terms: "Términos del Servicio", support: "Soporte y FAQ" },
         supportLabel: "Soporte",
         content: `
@@ -459,11 +461,12 @@
           <h2>4. Datos públicos de solo lectura</h2>
           <p>Para mostrar calendarios, análisis estadísticos, cuotas indicativas y bajas, la app descarga exclusivamente datos públicos deportivos de solo lectura desde el <strong>CloudKit Public Database</strong> de Apple (<code>FeedSnapshot</code>), sin enviar datos personales al desarrollador.</p>
 
-          <h2>5. Notificaciones</h2>
-          <p>GoalSlip utiliza únicamente <strong>notificaciones locales</strong> programadas en el propio dispositivo. No se recopilan ni envían tokens push a servidores externos.</p>
+          <h2>5. Notificaciones y sincronización en segundo plano</h2>
+          <p>GoalSlip utiliza únicamente <strong>notificaciones locales</strong> programadas directamente en tu dispositivo. La capacidad del sistema en segundo plano (<code>remote-notification</code>) se usa exclusivamente por el framework nativo Apple CloudKit para sincronizar tu base de datos privada de iCloud entre dispositivos: ningún token push (APNs) se recopila ni se envía a servidores externos del desarrollador.</p>
 
           <h2>6. Conservación y eliminación</h2>
           <ul>
+            <li>Puedes eliminar combinadas individuales desde el Historial o borrar <strong>todo el historial guardado</strong> de una vez en <em>Ajustes → Copia en iCloud privado → Eliminar todo el historial guardado</em>.</li>
             <li>Puedes eliminar boletos guardados en cualquier momento dentro de la app.</li>
             <li>Puedes gestionar o borrar los datos de iCloud desde los ajustes de iOS (<em>Ajustes → [Tu nombre] → iCloud</em>).</li>
             <li>Al desinstalar la app se eliminan las preferencias locales y la caché descargada.</li>
@@ -479,7 +482,7 @@
       fr: {
         pageTitle: "Politique de Confidentialité - GoalSlip",
         title: "Politique de Confidentialité",
-        lastUpdated: "Dernière mise à jour : 25 décembre 2026",
+        lastUpdated: "Dernière mise à jour : 27 décembre 2026",
         nav: { privacy: "Confidentialité", terms: "Conditions d'utilisation", support: "Support & FAQ" },
         supportLabel: "Support",
         content: `
@@ -505,11 +508,12 @@
           <h2>4. Données publiques en lecture seule</h2>
           <p>L'application télécharge uniquement des données sportives publiques en lecture seule depuis le <strong>CloudKit Public Database</strong> d'Apple (<code>FeedSnapshot</code>), sans transmettre de données personnelles au développeur.</p>
 
-          <h2>5. Notifications</h2>
-          <p>GoalSlip utilise exclusivement des <strong>notifications locales</strong> programmées sur l'appareil. Aucun jeton push n'est collecté ni envoyé à des serveurs externes.</p>
+          <h2>5. Notifications et synchronisation en arrière-plan</h2>
+          <p>GoalSlip utilise uniquement des <strong>notifications locales</strong> programmées sur votre appareil. La capacité système d'arrière-plan (<code>remote-notification</code>) est utilisée exclusivement par le framework natif Apple CloudKit pour synchroniser votre base iCloud privée entre vos appareils : aucun jeton push (APNs) n'est collecté ni envoyé aux serveurs du développeur.</p>
 
           <h2>6. Conservation et suppression</h2>
           <ul>
+            <li>Vous pouvez supprimer des tickets un par un ou effacer <strong>tout l'historique enregistré</strong> en une fois depuis <em>Réglages → Sauvegarde iCloud privée → Supprimer tout l'historique enregistré</em>.</li>
             <li>Vous pouvez supprimer vos sélections enregistrées à tout moment depuis l'application.</li>
             <li>Vous pouvez gérer ou supprimer vos données iCloud dans les réglages iOS (<em>Réglages → [Votre nom] → iCloud</em>).</li>
             <li>La désinstallation supprime les préférences locales et le cache téléchargé.</li>
@@ -525,7 +529,7 @@
       de: {
         pageTitle: "Datenschutzerklärung - GoalSlip",
         title: "Datenschutzerklärung",
-        lastUpdated: "Zuletzt aktualisiert: 25. Dezember 2026",
+        lastUpdated: "Zuletzt aktualisiert: 27. Dezember 2026",
         nav: { privacy: "Datenschutz", terms: "Nutzungsbedingungen", support: "Support & FAQ" },
         supportLabel: "Support",
         content: `
@@ -551,11 +555,12 @@
           <h2>4. Öffentliche Sportdaten (nur lesend)</h2>
           <p>Spielpläne, statistische Analysen, Richtquoten und Ausfallmeldungen werden ausschließlich lesend aus der <strong>CloudKit Public Database</strong> von Apple (<code>FeedSnapshot</code>) geladen, ohne personenbezogene Daten an den Entwickler zu senden.</p>
 
-          <h2>5. Mitteilungen</h2>
-          <p>GoalSlip nutzt ausschließlich <strong>lokale Mitteilungen</strong> direkt auf dem Gerät. Es werden keine Push-Tokens erhoben oder an externe Server übertragen.</p>
+          <h2>5. Mitteilungen &amp; Hintergrund-Synchronisierung</h2>
+          <p>GoalSlip verwendet ausschließlich <strong>lokale Mitteilungen</strong> direkt auf deinem Gerät. Die Systemfunktion für Hintergrundaktualisierungen (<code>remote-notification</code>) wird ausschließlich vom nativen Apple-CloudKit-Framework genutzt, um deine private iCloud-Datenbank geräteübergreifend synchron zu halten: Es werden keine Push-Tokens (APNs) ausgelesen oder an Entwickler-Server übertragen.</p>
 
           <h2>6. Speicherung und Löschung</h2>
           <ul>
+            <li>Du kannst einzelne Scheine löschen oder den <strong>gesamten gespeicherten Verlauf</strong> auf einmal unter <em>Einstellungen → Privates iCloud-Backup → Gesamten gespeicherten Verlauf löschen</em> entfernen.</li>
             <li>Gespeicherte Einträge können jederzeit direkt in der App gelöscht werden.</li>
             <li>iCloud-Daten kannst du in den iOS-Einstellungen verwalten oder löschen (<em>Einstellungen → [Dein Name] → iCloud</em>).</li>
             <li>Beim Deinstallieren werden lokale Einstellungen und der Cache vom Gerät entfernt.</li>
@@ -571,7 +576,7 @@
       pt: {
         pageTitle: "Política de Privacidade - GoalSlip",
         title: "Política de Privacidade",
-        lastUpdated: "Última atualização: 25 de dezembro de 2026",
+        lastUpdated: "Última atualização: 27 de dezembro de 2026",
         nav: { privacy: "Privacidade", terms: "Termos de Serviço", support: "Suporte e FAQ" },
         supportLabel: "Suporte",
         content: `
@@ -597,11 +602,12 @@
           <h2>4. Dados públicos só de leitura</h2>
           <p>Para apresentar calendários, análises estatísticas, odds indicativas e ausências, a aplicação descarrega apenas dados desportivos públicos só de leitura a partir da <strong>CloudKit Public Database</strong> da Apple (<code>FeedSnapshot</code>), sem enviar dados pessoais ao programador.</p>
 
-          <h2>5. Notificações</h2>
-          <p>O GoalSlip utiliza exclusivamente <strong>notificações locais</strong> agendadas no dispositivo. Nenhum token push é recolhido ou enviado para servidores externos.</p>
+          <h2>5. Notificações e sincronização em segundo plano</h2>
+          <p>O GoalSlip utiliza apenas <strong>notificações locais</strong> agendadas diretamente no teu dispositivo. A capacidade de sistema em segundo plano (<code>remote-notification</code>) é utilizada exclusivamente pela framework nativa Apple CloudKit para sincronizar a tua base de dados iCloud privada entre dispositivos: nenhum token push (APNs) é recolhido ou enviado para servidores externos do programador.</p>
 
           <h2>6. Conservação e eliminação</h2>
           <ul>
+            <li>Podes eliminar boletins individualmente ou apagar <strong>todo o histórico guardado</strong> de uma só vez em <em>Definições → Cópia iCloud privada → Eliminar todo o histórico guardado</em>.</li>
             <li>Pode eliminar boletins guardados a qualquer momento diretamente na aplicação.</li>
             <li>Pode gerir ou apagar dados do iCloud nas definições do iOS (<em>Definições → [O seu nome] → iCloud</em>).</li>
             <li>A desinstalação remove as preferências locais e a cache descarregada do dispositivo.</li>
